@@ -193,7 +193,7 @@ How to work:
 
 root_agent = Agent(
     name="coding_agent",
-    model='gemini-3.8-flash',
+    model='gemini-3.5-flash',
     description="A coding agent that edits files, runs tests and uses GitHub via MCP.",
     instruction=INSTRUCTION,
     tools=tools,
