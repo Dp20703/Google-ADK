@@ -13,5 +13,6 @@ root_agent = Agent(
     name='enquiry_agent',
     description='Extract student enquiry details from a message',
     instruction='Read the student message and extract their details.',
-    output_schema=Enquiry
+    output_schema=Enquiry,
+    output_key="inquiry"
 )
