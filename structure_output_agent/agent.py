@@ -1,15 +1,17 @@
 from google.adk.agents.llm_agent import Agent
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
+from typing import Literal
 
 class Enquiry(BaseModel):
-    name:str
-    email:str
-    interested_in:str
-    budget_inr:str
+    name:str | None =Field(default=None,description="Student's full name,properly capitalized")
+    email:str  | None =Field(default=None,description="Email address exactly as written")
+    interested_in:list[Literal["GenAI","Data Science","MlOps","Deep Learning","Other"]]=Field(description="Courses the student is interested in ")
+    budget_inr:int| None =Field(default=None,ge=0,le=500000,description="Total budget in rupees as plain Number. Convert 15k to 15000")
 
 root_agent = Agent(
     model='gemini-3.5-flash',
     name='enquiry_agent',
     description='Extract student enquiry details from a message',
     instruction='Read the student message and extract their details.',
+    output_schema=Enquiry
 )
